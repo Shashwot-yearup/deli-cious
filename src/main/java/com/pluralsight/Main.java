@@ -1,5 +1,7 @@
 package com.pluralsight;
 
+import com.pluralsight.ui.DisplayScreen;
+
 import java.io.IOException;
 
 public class Main {
