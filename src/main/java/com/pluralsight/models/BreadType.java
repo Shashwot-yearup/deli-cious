@@ -6,4 +6,3 @@ public enum BreadType {
     RYE,
     WRAP
 }
-
