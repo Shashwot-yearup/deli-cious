@@ -1,4 +1,5 @@
 package com.pluralsight.models;
 
-public class SandwhichSize {
+public enum SandwhichSize {
+    FOUR
 }

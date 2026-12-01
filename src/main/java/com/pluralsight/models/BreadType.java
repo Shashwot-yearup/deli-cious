@@ -1,4 +1,9 @@
 package com.pluralsight.models;
 
-public class BreadType {
+public enum BreadType {
+    WHITE,
+    WHITE_BREAD,
+    RYE,
+    WRAP
 }
+
