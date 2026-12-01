@@ -1,4 +1,7 @@
 package com.pluralsight.models;
 
-public class DrinkSize {
+public enum DrinkSize {
+    SMALL,
+    MEDIUM,
+    LARGE
 }
