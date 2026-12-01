@@ -1,102 +1,68 @@
+
 package com.pluralsight.ui;
 
+import com.googlecode.lanterna.TextColor;
+import com.googlecode.lanterna.graphics.TextGraphics;
+import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
-import com.googlecode.lanterna.input.KeyStroke;
-import com.googlecode.lanterna.graphics.TextGraphics;
-import com.googlecode.lanterna.TextColor;
 
 import java.io.IOException;
 
 public class DisplayScreen {
 
-    //private ArrayList<Vehicle> vehicles = new ArrayList<>();
-
     public void displayMenu() throws IOException {
 
-        // Create terminal
         Screen screen = new TerminalScreen(
                 new DefaultTerminalFactory().createTerminal()
         );
 
         screen.startScreen();
 
-        int selected = 0;
-
-        String[] options = {
-                "New Order",
-                "Exit"
-        };
-
         boolean running = true;
 
-        while (running) {
+        try {
 
-            screen.clear();
+            while (running) {
 
-            TextGraphics graphics = screen.newTextGraphics();
+                String[] options = {
+                        "1) New Order",
+                        "0) Exit"
+                };
 
-            graphics.setForegroundColor(TextColor.ANSI.RED);
-            graphics.putString(5, 1, " SandWhich System ");
-            graphics.putString(5, 3 , " Home Screen ");
+                int selected = showMenu(
+                        screen,
+                        "DELI-cious",
+                        options
+                );
 
-            // Display menu
-            for (int i = 0; i < options.length; i++) {
+                switch (selected) {
 
-                if (i == selected) {
-                    graphics.putString(5, 5 + i, "> " + options[i]);
-                } else {
-                    graphics.putString(5, 5 + i, "  " + options[i]);
+                    case 0:
+                        orderScreen(screen);
+                        break;
+
+                    case 1:
+                    case -1:
+                        running = false;
+                        break;
                 }
             }
 
-            graphics.putString(4, 20, "Use UP/DOWN and ENTER");
-
-            screen.refresh();
-
-            // Get keyboard input
-            KeyStroke key = screen.readInput();
-
-            switch (key.getKeyType()) {
-
-                case ArrowUp:
-                    selected--;
-
-                    if (selected < 0) {
-                        selected = options.length - 1;
-                    }
-                    break;
-
-                case ArrowDown:
-                    selected++;
-
-                    if (selected >= options.length) {
-                        selected = 0;
-                    }
-                    break;
-
-                case Enter:
-
-                    switch (selected) {
-                        case 0 -> addSandWhich(screen);
-                        case 1 -> running = false;
-                        default -> throw new IllegalStateException("Unexpected value: " + selected);
-                    }
-
-                    break;
-
-                case Escape:
-                    running = false;
-                    break;
-            }
+        } finally {
+            screen.stopScreen();
         }
-
-        screen.stopScreen();
     }
 
+    // --------------------------------
+    // ORDER SCREEN
+    // --------------------------------
 
-    private void addSandWhich(Screen screen) throws IOException {
+    private void orderScreen(Screen screen) throws IOException {
+
+        boolean ordering = true;
 
         String[] options = {
                 "1) Add Sandwich",
@@ -106,42 +72,86 @@ public class DisplayScreen {
                 "0) Cancel Order"
         };
 
-        java.util.ArrayList<String> order = new java.util.ArrayList<>();
+        while (ordering) {
+
+            int selected = showOrderMenu(
+                    screen,
+                    "Order Screen",
+                    options
+            );
+
+            switch (selected) {
+
+                case 0:
+                    showMessage(screen,
+                            "Sandwich builder coming next!");
+                    break;
+
+                case 1:
+                    showMessage(screen,
+                            "Drink selection coming next!");
+                    break;
+
+                case 2:
+                    showMessage(screen,
+                            "Chips selection coming next!");
+                    break;
+
+                case 3:
+                    showMessage(screen,
+                            "Checkout screen coming next!");
+                    break;
+
+                case 4:
+                case -1:
+                    ordering = false;
+                    break;
+            }
+        }
+    }
+
+    // --------------------------------
+    // HOME MENU
+    // --------------------------------
+
+    private int showMenu(
+            Screen screen,
+            String title,
+            String[] options
+    ) throws IOException {
 
         int selected = 0;
-        boolean ordering = true;
 
-        while (ordering) {
+        while (true) {
 
             screen.clear();
 
             TextGraphics graphics = screen.newTextGraphics();
 
             graphics.setForegroundColor(TextColor.ANSI.RED);
-            graphics.putString(5, 2, "Order Screen");
+
+            graphics.putString(5, 2, "======================");
+            graphics.putString(5, 3, "      DELI-cious");
+            graphics.putString(5, 4, "======================");
 
             graphics.setForegroundColor(TextColor.ANSI.DEFAULT);
 
-            // Display items already added to the order
-            graphics.putString(5, 4, "Current Order:");
-
-            for (int i = 0; i < order.size(); i++) {
-                graphics.putString(5, 5 + i, order.get(i));
-            }
-
-            // Display menu below the current order
-            int menuStart = 7 + order.size();
+            graphics.putString(5, 6, title);
 
             for (int i = 0; i < options.length; i++) {
 
-                if (i == selected) {
-                    graphics.putString(5, menuStart + i, "> " + options[i]);
-                } else {
-                    graphics.putString(5, menuStart + i, "  " + options[i]);
-                }
+                String prefix = (i == selected) ? "> " : "  ";
+
+                graphics.putString(
+                        5,
+                        9 + i,
+                        prefix + options[i]
+                );
             }
 
-            graphics.putString(5, 20, "Use UP/DOWN and ENTER");
+            graphics.putString(
+                    5, 17, "Use UP/DOWN and ENTER"
+            );
 
             screen.refresh();
 
@@ -170,41 +180,116 @@ public class DisplayScreen {
                     break;
 
                 case Enter:
-
-                    switch (selected) {
-
-                        case 0:
-                            order.add("Sandwich");
-                            break;
-
-                        case 1:
-                            order.add("Drink");
-                            break;
-
-                        case 2:
-                            order.add("Chips");
-                            break;
-
-                        case 3:
-                            //checkout(screen, order);
-                            ordering = false;
-                            break;
-
-                        case 4:
-                            order.clear();
-                            ordering = false;
-                            break;
-                    }
-
-                    break;
+                    return selected;
 
                 case Escape:
-                    ordering = false;
-                    break;
+                    return -1;
             }
         }
+    }
+
+    // --------------------------------
+    // ORDER MENU
+    // --------------------------------
+
+    private int showOrderMenu(
+            Screen screen,
+            String title,
+            String[] options
+    ) throws IOException {
+
+        int selected = 0;
+
+        while (true) {
+
+            screen.clear();
+
+            TextGraphics graphics = screen.newTextGraphics();
+
+            graphics.setForegroundColor(TextColor.ANSI.RED);
+
+            graphics.putString(5, 2, "======================");
+            graphics.putString(5, 3, "      DELI-cious");
+            graphics.putString(5, 4, "======================");
+
+            graphics.setForegroundColor(TextColor.ANSI.DEFAULT);
+
+            graphics.putString(5, 6, title);
+
+            graphics.putString(5, 8, "Current Order:");
+            graphics.putString(5, 9, "No items added yet.");
+
+            for (int i = 0; i < options.length; i++) {
+
+                String prefix = (i == selected) ? "> " : "  ";
+
+                graphics.putString(
+                        5,
+                        12 + i,
+                        prefix + options[i]
+                );
+            }
+
+            graphics.putString(
+                    5, 20, "Use UP/DOWN and ENTER"
+            );
+
+            screen.refresh();
+
+            KeyStroke key = screen.readInput();
+
+            if (key == null) {
+                continue;
+            }
+
+            switch (key.getKeyType()) {
+
+                case ArrowUp:
+                    selected--;
+
+                    if (selected < 0) {
+                        selected = options.length - 1;
+                    }
+                    break;
+
+                case ArrowDown:
+                    selected++;
+
+                    if (selected >= options.length) {
+                        selected = 0;
+                    }
+                    break;
+
+                case Enter:
+                    return selected;
+
+                case Escape:
+                    return -1;
+            }
+        }
+    }
+
+    // --------------------------------
+    // MESSAGE SCREEN
+    // --------------------------------
+
+    private void showMessage(
+            Screen screen,
+            String message
+    ) throws IOException {
 
         screen.clear();
+
+        TextGraphics graphics = screen.newTextGraphics();
+
+        graphics.putString(5, 5, message);
+
+        graphics.putString(
+                5, 8, "Press any key to continue"
+        );
+
         screen.refresh();
+
+        screen.readInput();
     }
 }
