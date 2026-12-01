@@ -1,4 +1,6 @@
 package com.pluralsight.models;
 
-public class ToppingCategory {
+public enum ToppingCategory {
+    REGULAR,
+    PREMIUM
 }
