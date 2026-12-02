@@ -40,8 +40,12 @@ public class Drink extends OrderItem{
         };
     }
 
+    //Override method to return the drink description
     @Override
     public String getDescription(){
-        return  null;
+        return size.name().replace("_", " ")
+                + " "
+                + flavor.name().replace("_", " ")
+                + " Drink";
     }
 }
