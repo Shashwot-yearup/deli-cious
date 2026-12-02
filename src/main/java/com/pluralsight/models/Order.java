@@ -78,9 +78,12 @@ public class Order {
                                 + "\nPrice: $"
                                 + item.getPrice()
                                 .setScale(2, RoundingMode.HALF_UP)
-                                .toPlainString()
+                                .toPlainString() //Converts the BigDecimal into a normal String
                 ).collect(Collectors.toList()); //Collects the description into a list
     }
 
-    //
+    //Method to remove all the product from the list
+    public void clear() {
+        items.clear();
+    }
 }
