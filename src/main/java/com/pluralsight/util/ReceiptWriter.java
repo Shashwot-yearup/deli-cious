@@ -63,6 +63,17 @@ public class ReceiptWriter implements ReceiptService {
         receiptContent.append("*                                                  *\n");
         receiptContent.append("****************************************************\n");
 
+        //Display receipt date and filename
+        receiptContent.append("\n");
+        receiptContent.append("  RECEIPT INFORMATION\n");
+        receiptContent.append("  ----------------------------------------------\n");
 
+        receiptContent.append(" Date: ")
+                .append(LocalDateTime.now().format(
+                        DateTimeFormatter.ofPattern(
+                                "dd/MM/yyyy HH:mm:ss"))).append("\n");
+
+        receiptContent.append(" Receipt:").append(fileName)
+                .append("\n");
     }
 }
