@@ -3,8 +3,10 @@ package com.pluralsight.util;
 import com.pluralsight.models.Order;
 
 import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Date;
 
@@ -17,4 +19,35 @@ public class ReceiptWriter implements ReceiptService {
     //Format use for the receipt fileName
     private static final DateTimeFormatter FORMATTER =
             DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+
+    //Override method to save customer order as a receipt
+    @Override
+    public Path saveReceipt(Order order) throws IOException {
+
+        //Checks if the order is valid or not
+        if(order == null) {
+            throw new IllegalArgumentException("Order cannot be null");
+        }
+
+        //Creates the file if it does not exist
+        Files.createDirectories(RECEIPTS_FOLDER);
+
+        //Gets the local current time and date
+        LocalDateTime dateTime = LocalDateTime.now();
+
+        //Creates the receipt filename
+        String fileName = dateTime.format(FORMATTER) + ".txt";
+
+        Path receiptPath = RECEIPTS_FOLDER.resolve(fileName);
+
+        //Prevent overwriting an existing receipt
+        while(Files.exists(receiptPath)) {
+            dateTime = dateTime.plusSeconds(1);
+
+            fileName = dateTime.format(FORMATTER) + ".txt";
+
+            receiptPath = RECEIPTS_FOLDER.resolve(fileName);
+
+        }
+    }
 }
