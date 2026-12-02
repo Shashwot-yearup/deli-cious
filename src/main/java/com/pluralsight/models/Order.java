@@ -49,19 +49,24 @@ public class Order {
     }
 
     //Method to check the order contains a drink or chip
-    public boolean hasDrinkOrChips(){
+    public boolean hasDrinkOrChips() {
         return items.stream()
-                .anyMatch(item ->item instanceof Drink || item instanceof Chips);//Checks if the item is chips or drink
+                .anyMatch(item -> item instanceof Drink || item instanceof Chips);//Checks if the item is chips or drink
     }
 
     //Method to check if it is valid to checkout
-    public boolean isValidCheckout(){
+    public boolean isValidCheckout() {
         return getSandwichCount() > 0 || hasDrinkOrChips();//Checks if order has any of this item
     }
 
     //Method to check if the order is empty
-    public boolean isEmpty(){
+    public boolean isEmpty() {
         return items.isEmpty();
+    }
+
+    //Method to return the number of product in the order
+    public int getItemCount() {
+        return items.size();
     }
 
 
