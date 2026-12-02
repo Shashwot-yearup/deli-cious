@@ -49,5 +49,20 @@ public class ReceiptWriter implements ReceiptService {
             receiptPath = RECEIPTS_FOLDER.resolve(fileName);
 
         }
+
+        //Stringbuilder to build the reciept ui
+        StringBuilder receiptContent = new StringBuilder();
+
+        //Header for the receipt
+        receiptContent.append("****************************************************\n");
+        receiptContent.append("*                                                  *\n");
+        receiptContent.append("*                  DELI-cious                      *\n");
+        receiptContent.append("*             CUSTOM SANDWICH SHOP                 *\n");
+        receiptContent.append("*                                                  *\n");
+        receiptContent.append("*                 ORDER RECEIPT                   *\n");
+        receiptContent.append("*                                                  *\n");
+        receiptContent.append("****************************************************\n");
+
+
     }
 }
