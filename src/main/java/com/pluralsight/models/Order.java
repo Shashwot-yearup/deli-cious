@@ -1,5 +1,7 @@
 package com.pluralsight.models;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -21,11 +23,19 @@ public class Order {
 
     //Method to add product to the order
     public void addItem(OrderItem item) {
+
         if (item == null) {
             throw new NullPointerException("item cannot be null");
         }
 
         items.add(item);
+    }
 
+    //Method calculate the total price
+    public BigDecimal getTotalPrice() {
+        return items.stream()
+                .map(OrderItem::getPrice)
+                .reduce(new BigDecimal("0.00"), BigDecimal::add)
+                .setScale(2, RoundingMode.HALF_EVEN);
     }
 }
