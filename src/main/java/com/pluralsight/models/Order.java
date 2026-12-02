@@ -9,9 +9,17 @@ public class Order {
     private List<OrderItem> items;
 
     //Constructor
-    public Order(){
+    public Order() {
         this.items = new ArrayList<>();
     }
 
-    //Method to add procut
+    //Method to add product to the order
+    public void addItem(OrderItem item) {
+        if (item == null) {
+            throw new NullPointerException("item cannot be null");
+        }
+
+        items.add(item);
+
+    }
 }
