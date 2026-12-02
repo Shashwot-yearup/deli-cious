@@ -1,6 +1,7 @@
 package com.pluralsight.models;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Order {
@@ -11,6 +12,11 @@ public class Order {
     //Constructor
     public Order() {
         this.items = new ArrayList<>();
+    }
+
+    //Getter to make sure that other class can not change the list.
+    public List<OrderItem> getItems() {
+        return Collections.unmodifiableList(items);
     }
 
     //Method to add product to the order
