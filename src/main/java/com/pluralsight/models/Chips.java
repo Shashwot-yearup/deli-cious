@@ -1,5 +1,7 @@
 package com.pluralsight.models;
 
+import java.math.BigDecimal;
+
 public class Chips extends OrderItem{
     private ChipType type;
 
@@ -17,6 +19,12 @@ public class Chips extends OrderItem{
     //Getter
     public ChipType getType() {
         return type;
+    }
+
+    //Override method to return the price of the chips
+    @Override
+    public BigDecimal getPrice() {
+        return new BigDecimal("1.50");
     }
 
 
