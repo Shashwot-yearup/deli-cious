@@ -28,10 +28,16 @@ public class Drink extends OrderItem{
         return size;
     }
 
-
+    //Override method to calculate drink price
     @Override
     public BigDecimal getPrice() {
-        return null;
+        return switch (size){
+            case SMALL -> new BigDecimal("2.00");
+
+            case MEDIUM -> new BigDecimal("2.50");
+
+            case LARGE -> new BigDecimal("3.00");
+        };
     }
 
     @Override
