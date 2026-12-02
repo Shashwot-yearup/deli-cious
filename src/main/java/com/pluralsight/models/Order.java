@@ -33,9 +33,20 @@ public class Order {
 
     //Method calculate the total price
     public BigDecimal getTotalPrice() {
+
         return items.stream()
                 .map(OrderItem::getPrice)
                 .reduce(new BigDecimal("0.00"), BigDecimal::add)
                 .setScale(2, RoundingMode.HALF_EVEN);
     }
+
+    //Method to count how many sandwich are in the order
+    public long getSandwichCount() {
+
+        return items.stream()
+                .filter(Sandwich.class::isInstance) //Search for only Sandwich objects
+                .count();
+    }
+
+
 }
