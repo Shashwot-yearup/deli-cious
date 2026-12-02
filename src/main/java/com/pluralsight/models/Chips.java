@@ -2,14 +2,14 @@ package com.pluralsight.models;
 
 import java.math.BigDecimal;
 
-public class Chips extends OrderItem{
+public class Chips extends OrderItem {
     private ChipType type;
 
-    public Chips(ChipType type){
+    public Chips(ChipType type) {
 
         super("Chips");
 
-        if(type == null){
+        if (type == null) {
             throw new IllegalArgumentException("Chips type cannot be null");
         }
 
@@ -27,5 +27,22 @@ public class Chips extends OrderItem{
         return new BigDecimal("1.50");
     }
 
+    //Override method to return the description of the chips
+    @Override
+    public String getDescription() {
 
+        String chipName = switch (type) {
+            case ORIGINAL -> "Original";
+
+            case BBQ -> "BBQ";
+
+            case SOUR_CREAM_AND_ONION -> "Sour Cream and Onion";
+
+            case SALT_AND_VINEGAR -> "Salt and Vinegar";
+
+            case JALAPENO -> "Jalapeno";
+        };
+
+        return chipName + "Chips";
+    }
 }
