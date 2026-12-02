@@ -75,5 +75,28 @@ public class ReceiptWriter implements ReceiptService {
 
         receiptContent.append(" Receipt:").append(fileName)
                 .append("\n");
+
+        //Display order products
+        receiptContent.append("\n");
+        receiptContent.append("  YOUR ORDER\n");
+        receiptContent.append("  ==============================================\n");
+
+        //Add each product and its details
+        order.getSummaryLines().forEach(item->{
+            receiptContent.append("\n");
+            receiptContent.append("  ")
+                    .append(item.replace("\n", "\n  "))
+                    .append("\n");
+
+            receiptContent.append("  ..............................................\n");
+        });
+
+
+
+
+
+
+
+        return receiptPath;
     }
 }
