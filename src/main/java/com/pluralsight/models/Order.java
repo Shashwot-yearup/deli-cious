@@ -48,5 +48,10 @@ public class Order {
                 .count();
     }
 
+    //Method to check the order contains a drink or chip
+    public boolean hasDrinkOrChips(){
+        return items.stream()
+                .anyMatch(item ->item instanceof Drink || item instanceof Chips);//Checks if the item is chips or drink
+    }
 
 }
