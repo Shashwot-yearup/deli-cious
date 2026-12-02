@@ -91,6 +91,13 @@ public class ReceiptWriter implements ReceiptService {
             receiptContent.append("  ..............................................\n");
         });
 
+        //Display the total price
+        receiptContent.append("\n");
+        receiptContent.append("*****************************************************\n");
+        receiptContent.append("                    ORDER TOTAL\n");
+        receiptContent.append("                   $")
+                .append(order.getTotalPrice().toPlainString())
+                .append("\n");
 
 
 
