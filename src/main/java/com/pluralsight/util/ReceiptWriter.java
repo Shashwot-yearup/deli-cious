@@ -25,7 +25,7 @@ public class ReceiptWriter implements ReceiptService {
     public Path saveReceipt(Order order) throws IOException {
 
         //Checks if the order is valid or not
-        if(order == null) {
+        if (order == null) {
             throw new IllegalArgumentException("Order cannot be null");
         }
 
@@ -41,7 +41,7 @@ public class ReceiptWriter implements ReceiptService {
         Path receiptPath = RECEIPTS_FOLDER.resolve(fileName);
 
         //Prevent overwriting an existing receipt
-        while(Files.exists(receiptPath)) {
+        while (Files.exists(receiptPath)) {
             dateTime = dateTime.plusSeconds(1);
 
             fileName = dateTime.format(FORMATTER) + ".txt";
@@ -82,7 +82,7 @@ public class ReceiptWriter implements ReceiptService {
         receiptContent.append("  ==============================================\n");
 
         //Add each product and its details
-        order.getSummaryLines().forEach(item->{
+        order.getSummaryLines().forEach(item -> {
             receiptContent.append("\n");
             receiptContent.append("  ")
                     .append(item.replace("\n", "\n  "))
@@ -99,10 +99,17 @@ public class ReceiptWriter implements ReceiptService {
                 .append(order.getTotalPrice().toPlainString())
                 .append("\n");
 
+        //Ending message
+        receiptContent.append("\n");
+        receiptContent.append("*                                                  *\n");
+        receiptContent.append("*       THANK YOU FOR CHOOSING DELI-cious!        *\n");
+        receiptContent.append("*                                                  *\n");
+        receiptContent.append("*            WE HOPE TO SEE YOU AGAIN!            *\n");
+        receiptContent.append("*                                                  *\n");
+        receiptContent.append("****************************************************\n");
 
-
-
-
+        //Write the receipt into the text file format
+        Files.writeString(receiptPath, receiptContent.toString());
 
         return receiptPath;
     }
