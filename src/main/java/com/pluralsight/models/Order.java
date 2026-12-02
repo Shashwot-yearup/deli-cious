@@ -54,4 +54,15 @@ public class Order {
                 .anyMatch(item ->item instanceof Drink || item instanceof Chips);//Checks if the item is chips or drink
     }
 
+    //Method to check if it is valid to checkout
+    public boolean isValidCheckout(){
+        return getSandwichCount() > 0 || hasDrinkOrChips();//Checks if order has any of this item
+    }
+
+    //Method to check if the order is empty
+    public boolean isEmpty(){
+        return items.isEmpty();
+    }
+
+
 }
