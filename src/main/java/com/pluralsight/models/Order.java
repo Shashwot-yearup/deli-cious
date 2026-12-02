@@ -5,6 +5,7 @@ import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class Order {
 
@@ -69,5 +70,17 @@ public class Order {
         return items.size();
     }
 
+    //Method to create a list of order descriptions for checkout
+    public List<String> getSummaryLines() {
+        return items.stream()
+                .map(item ->
+                        item.getDescription()
+                                + "\nPrice: $"
+                                + item.getPrice()
+                                .setScale(2, RoundingMode.HALF_UP)
+                                .toPlainString()
+                ).collect(Collectors.toList()); //Collects the description into a list
+    }
 
+    //
 }
