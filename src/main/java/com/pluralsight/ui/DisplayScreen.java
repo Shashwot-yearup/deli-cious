@@ -99,7 +99,7 @@ public class DisplayScreen {
 
                         //Add each item description and price to the order summary
                         order.getSummaryLines().forEach(line -> {
-                            summary.append(line).append("\n");
+                            summary.append(line).append("\n\n");
                         });
 
                         //Display the order total
@@ -337,4 +337,37 @@ public class DisplayScreen {
             case TWELVE_INCHES -> new BigDecimal("1.50");
         };
     }
+
+    //Method to add cheese to the customer order
+    private void addCheese(Screen screen, Sandwich sandwich) throws IOException {
+        String[] Options = {
+                "American",
+                "Provolone",
+                "Swiss",
+                "Cheddar",
+                "Pepper Jack",
+                "No Cheese"
+        };
+        int selectedCheese = showMenu(screen, Options, "Choose Cheese");
+
+        if (selectedCheese == -1|| selectedCheese == 5) {
+            return;
+        }
+
+        String cheese = switch (selectedCheese){
+            case 0 -> "American";
+            case 1 -> "Provolone";
+            case 2 -> "Swiss";
+            case 3 -> "Cheddar";
+            case 4 -> "Pepper Jack";
+            default -> null;
+        };
+
+        if (!cheese.equals("No Cheese")) {
+            return;
+
+        }
+        showMessage(screen, cheese + "Added to your sandwich");
+    }
+
 }
