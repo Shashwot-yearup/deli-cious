@@ -8,17 +8,16 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.Date;
 
 public class ReceiptWriter implements ReceiptService {
 
     //Folder where all the receipts will be stored at
     private static final Path RECEIPTS_FOLDER =
-            Paths.get("Receipts");
+            Paths.get("receipts");
 
     //Format use for the receipt fileName
     private static final DateTimeFormatter FORMATTER =
-            DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+            DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
 
     //Override method to save customer order as a receipt
     @Override
@@ -69,7 +68,7 @@ public class ReceiptWriter implements ReceiptService {
         receiptContent.append("  ----------------------------------------------\n");
 
         receiptContent.append(" Date: ")
-                .append(LocalDateTime.now().format(
+                .append(dateTime.format(
                         DateTimeFormatter.ofPattern(
                                 "dd/MM/yyyy HH:mm:ss"))).append("\n");
 
