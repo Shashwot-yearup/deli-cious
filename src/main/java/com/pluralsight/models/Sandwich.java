@@ -25,7 +25,7 @@ public class Sandwich extends OrderItem {
     public Sandwich(BreadType Bread, SandwichSize size, boolean toasted) {
         super("sandwich");
 
-        if (bread == null || size == null || toasted) {
+        if (bread == null || size == null) {
             throw new IllegalArgumentException("bread and sandwich size cannot be null");
         }
 
@@ -66,7 +66,7 @@ public class Sandwich extends OrderItem {
     }
 
     //Method to return the basePrice of the sandwich by its selected size
-    public BigDecimal getBasePrice(){
+    private BigDecimal getBasePrice(){
         return switch(size){
             case FOUR_INCHES -> new BigDecimal("5.50");
 

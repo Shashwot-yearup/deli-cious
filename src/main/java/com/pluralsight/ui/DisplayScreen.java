@@ -7,7 +7,11 @@ import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
+
+import com.pluralsight.models.BreadType;
 import com.pluralsight.models.Order;
+import com.pluralsight.models.Sandwich;
+import com.pluralsight.models.SandwichSize;
 
 import java.io.IOException;
 
@@ -76,13 +80,20 @@ public class DisplayScreen {
             int selected = showMenu(screen, options, "New Order");
 
             switch (selected) {
-                case 0 -> showMessage(screen, "Add Sandwich selected!");
+                case 0 -> {
+                    Sandwich sandwich = addSandwich(screen);
+
+                    if (sandwich != null) {
+                        order.addItem(sandwich);
+                        showMessage(screen, "Sandwich added to your order");
+                    }
+                }
 
                 case 1 -> showMessage(screen, "Add Drink selected!");
 
                 case 2 -> showMessage(screen, "Add Chips selected!");
 
-                case 3 -> showMessage(screen, "View Order selected!" + order.getItemCount()) ;
+                case 3 -> showMessage(screen, "View Order selected!" + order.getItemCount());
 
                 case 4 -> showMessage(screen, "Checkout selected!");
                 case 5, -1 -> ordering = false;
@@ -154,16 +165,68 @@ public class DisplayScreen {
         TextGraphics textGraphics = screen.newTextGraphics();
 
         textGraphics.setForegroundColor(TextColor.ANSI.YELLOW);
-        textGraphics.putString(5,5,"Deli-cious");
+        textGraphics.putString(5, 5, "Deli-cious");
 
         textGraphics.setForegroundColor(TextColor.ANSI.WHITE);
-        textGraphics.putString(5,8,message);
+        textGraphics.putString(5, 8, message);
 
         textGraphics.setBackgroundColor(TextColor.ANSI.CYAN);
-        textGraphics.putString(5,12, "press ENTER to select");
+        textGraphics.putString(5, 12, "press ENTER to select");
 
         screen.refresh();
 
         screen.readInput();
+    }
+
+    //Method to let customer chose their sandwich
+    private Sandwich addSandwich(Screen screen) throws IOException {
+
+        // Sandwich size options
+        String[] sizeOptions = {
+                "4 Inch",
+                "8 Inch",
+                "12 Inch"
+        };
+
+        int selectedSize = showMenu(screen, sizeOptions, "Choose Sandwich Size");
+
+        //Return to the order menu if escape is pressed
+        if (selectedSize == -1) {
+            return null;
+        }
+
+        //Converts the selected menu option into a SandwichSize enum
+        SandwichSize size = switch (selectedSize) {
+            case 0 -> SandwichSize.FOUR_INCHES;
+            case 1 -> SandwichSize.EIGHT_INCHES;
+            case 2 -> SandwichSize.TWELVE_INCHES;
+            default -> throw new IllegalStateException("Invalid sandwich size");
+        };
+
+        //Bread options
+        String[] breadOptions = {
+                "White",
+                "Wheat",
+                "Rye",
+                "Wrap"
+        };
+
+        int selectedBread = showMenu(screen, breadOptions, "Choose Bread Size");
+
+        //Return to the order menu if escape is pressed
+        if (selectedBread == -1) {
+            return null;
+        }
+
+        //Converts the selected menu to breadType enum
+        BreadType bread = switch (selectedBread) {
+            case 0 -> BreadType.WHITE;
+            case 1 -> BreadType.WHITE_BREAD;
+            case 2 -> BreadType.RYE;
+            case 3 -> BreadType.WRAP;
+            default -> throw new IllegalStateException("Invalid bread type");
+        };
+
+        return new Sandwich(bread, size);
     }
 }
