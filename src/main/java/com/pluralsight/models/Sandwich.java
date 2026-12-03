@@ -22,13 +22,15 @@ public class Sandwich extends OrderItem {
     }
 
     //Overload constructor
-    public Sandwich(BreadType Bread, SandwichSize size, boolean toasted) {
+    public Sandwich(BreadType bread, SandwichSize size, boolean toasted) {
         super("sandwich");
 
-        if (bread == null || size == null) {
+        if (bread == null || size == null || toasted) {
             throw new IllegalArgumentException("bread and sandwich size cannot be null");
         }
 
+        this.bread = bread;
+        this.size = size;
         this.toasted = toasted;
         this.toppings = new ArrayList<>();
 
@@ -66,8 +68,8 @@ public class Sandwich extends OrderItem {
     }
 
     //Method to return the basePrice of the sandwich by its selected size
-    private BigDecimal getBasePrice(){
-        return switch(size){
+    private BigDecimal getBasePrice() {
+        return switch (size) {
             case FOUR_INCHES -> new BigDecimal("5.50");
 
             case EIGHT_INCHES -> new BigDecimal("7.00");
@@ -75,14 +77,14 @@ public class Sandwich extends OrderItem {
             case TWELVE_INCHES -> new BigDecimal("8.50");
         };
     }
-    
+
     //Override method to calculate price
     @Override
     public BigDecimal getPrice() {
         return toppings.stream()
                 .map(Topping::getPrice) //Gets the price of each topping
                 .reduce(getBasePrice(), //.reduce() combines all the prices into one BigDecimal
-                        (total,toppingsPrice) -> total.add(toppingsPrice)); //adds the topping price to the total price.
+                        (total, toppingsPrice) -> total.add(toppingsPrice)); //adds the topping price to the total price.
     }
 
 
@@ -91,10 +93,10 @@ public class Sandwich extends OrderItem {
 
         String toppingDescription = toppings.stream()
                 .map(topping -> {
-                    String name  = topping.getName();
+                    String name = topping.getName();
 
                     //Displays the quantity if its > 1
-                    if(topping.getQuantity() > 1){
+                    if (topping.getQuantity() > 1) {
                         name += " x " + topping.getQuantity();
                     }
                     return name;
@@ -102,7 +104,7 @@ public class Sandwich extends OrderItem {
                 .collect(Collectors.joining(", ")); //combines all the topping and separate by comma
 
         //Displays none if the user does not select anything
-        if(toppingDescription.isEmpty()){
+        if (toppingDescription.isEmpty()) {
             toppingDescription = "None";
         }
 

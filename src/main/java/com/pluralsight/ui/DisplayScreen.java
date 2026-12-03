@@ -14,6 +14,7 @@ import com.pluralsight.models.Sandwich;
 import com.pluralsight.models.SandwichSize;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 
 public class DisplayScreen {
 
@@ -112,7 +113,7 @@ public class DisplayScreen {
             screen.clear();
 
             //Draw the application heading
-            textGraphics.setForegroundColor(TextColor.ANSI.YELLOW);
+            textGraphics.setForegroundColor(TextColor.ANSI.BLUE);
             textGraphics.putString(5, 2, "*****************");
             textGraphics.putString(5, 3, "       DELI-cious");
             textGraphics.putString(5, 4, "*****************");
@@ -126,16 +127,16 @@ public class DisplayScreen {
                 int y = 8 + i;
 
                 if (i == selected) {
-                    textGraphics.setForegroundColor(TextColor.ANSI.GREEN);
+                    textGraphics.setForegroundColor(TextColor.ANSI.RED);
                     textGraphics.putString(5, y, "> " + options[i]);
                 } else {
-                    textGraphics.setForegroundColor(TextColor.ANSI.YELLOW);
+                    textGraphics.setForegroundColor(TextColor.ANSI.RED);
                     textGraphics.putString(5, y, " " + options[i]);
                 }
             }
 
             //Display the instructions
-            textGraphics.setBackgroundColor(TextColor.ANSI.WHITE);
+            textGraphics.setForegroundColor(TextColor.ANSI.RED);
             textGraphics.putString(5, 16, "Use UP/DOWN arrows to navigate");
             textGraphics.putString(5, 17, "Press ENTER to select");
             textGraphics.putString(5, 18, "Press ESC to go back");
@@ -164,13 +165,13 @@ public class DisplayScreen {
 
         TextGraphics textGraphics = screen.newTextGraphics();
 
-        textGraphics.setForegroundColor(TextColor.ANSI.YELLOW);
+        textGraphics.setForegroundColor(TextColor.ANSI.RED);
         textGraphics.putString(5, 5, "Deli-cious");
 
-        textGraphics.setForegroundColor(TextColor.ANSI.WHITE);
+        textGraphics.setForegroundColor(TextColor.ANSI.RED);
         textGraphics.putString(5, 8, message);
 
-        textGraphics.setBackgroundColor(TextColor.ANSI.CYAN);
+        textGraphics.setForegroundColor(TextColor.ANSI.RED);
         textGraphics.putString(5, 12, "press ENTER to select");
 
         screen.refresh();
@@ -227,6 +228,58 @@ public class DisplayScreen {
             default -> throw new IllegalStateException("Invalid bread type");
         };
 
-        return new Sandwich(bread, size);
+        String[] toastOptions = {
+                "Yes",
+                "NO"
+        };
+        int selectedToast = showMenu(screen, toastOptions, "Choose Toast Size");
+
+        //Return to the order menu if escape is pressed
+        if (selectedToast == -1) {
+            return null;
+        }
+
+        boolean toasted = switch (selectedToast) {
+            case 0 -> true;
+            case 1 -> false;
+            default -> throw new IllegalStateException("Invalid toast type");
+        };
+
+        return new Sandwich(bread, size, toasted);
+    }
+
+    //Method to let the customer choose meat for their sandwich
+    private void addMeat(Screen screen, Sandwich sandwich) throws IOException {
+        String[] MeatOptions = {
+                "Steak",
+                "Ham",
+                "Salami",
+                "Roast Beef",
+                "Chicken",
+                "Bacon",
+                "No Meat"
+        };
+        int selectedMeat = showMenu(screen, MeatOptions, "Choose Meat");
+
+        if (selectedMeat == -1) {
+            return;
+        }
+
+        //convert the selected option int into a meat name
+        String meat = switch (selectedMeat){
+            case 0 -> "Steak";
+            case 1 -> "Ham";
+            case 2 -> "Salami";
+            case 3 -> "Roast Beef";
+            case 4 -> "Chicken";
+            case 5 -> "Bacon";
+            case 6 -> "No Meat";
+            default -> throw new IllegalStateException("Invalid meat");
+        };
+
+        //if statement to add the selected meat to the sandwich
+        if(!meat.equals("NO Meat")){
+            showMessage(screen, meat + "Selected!!!");
+        }
     }
 }
