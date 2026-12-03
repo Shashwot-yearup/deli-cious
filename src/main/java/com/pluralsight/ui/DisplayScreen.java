@@ -7,6 +7,7 @@ import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
+import com.pluralsight.models.Order;
 
 import java.io.IOException;
 
@@ -54,6 +55,10 @@ public class DisplayScreen {
 
     //Method to menu Screen to the customer while creating a order
     private void orderScreen(Screen screen) throws IOException {
+
+        //Create a new order
+        Order order = new Order();
+
         boolean ordering = true;
 
         while (ordering) {
@@ -62,6 +67,7 @@ public class DisplayScreen {
                     "Add Sandwich",
                     "Add Drink",
                     "Add Chips",
+                    "View Order",
                     "Checkout",
                     "Cancel Order"
             };
@@ -76,9 +82,10 @@ public class DisplayScreen {
 
                 case 2 -> showMessage(screen, "Add Chips selected!");
 
-                case 3 -> showMessage(screen, "Checkout selected!");
+                case 3 -> showMessage(screen, "View Order selected!" + order.getItemCount()) ;
 
-                case 4, -1 -> ordering = false;
+                case 4 -> showMessage(screen, "Checkout selected!");
+                case 5, -1 -> ordering = false;
             }
         }
     }
@@ -107,7 +114,7 @@ public class DisplayScreen {
             for (int i = 0; i < options.length; i++) {
                 int y = 8 + i;
 
-                if (i == 0) {
+                if (i == selected) {
                     textGraphics.setForegroundColor(TextColor.ANSI.GREEN);
                     textGraphics.putString(5, y, "> " + options[i]);
                 } else {
@@ -117,7 +124,7 @@ public class DisplayScreen {
             }
 
             //Display the instructions
-            textGraphics.setBackgroundColor(TextColor.ANSI.CYAN);
+            textGraphics.setBackgroundColor(TextColor.ANSI.WHITE);
             textGraphics.putString(5, 16, "Use UP/DOWN arrows to navigate");
             textGraphics.putString(5, 17, "Press ENTER to select");
             textGraphics.putString(5, 18, "Press ESC to go back");
