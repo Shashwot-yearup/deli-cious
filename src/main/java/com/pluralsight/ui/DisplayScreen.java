@@ -40,13 +40,45 @@ public class DisplayScreen {
 
                 switch (selected) {
                     case 0 -> orderScreen(screen);
-                    case 1,-1 -> running = false;
-                    default -> {}
+                    case 1, -1 -> running = false;
+                    default -> {
+                    }
                 }
             }
 
         } finally {
             screen.stopScreen();
+        }
+    }
+
+    //Method to menu Screen to the customer while creating a order
+    private void orderScreen(Screen screen) throws IOException {
+        boolean ordering = true;
+
+        while (ordering) {
+
+            String[] options = {
+                    "Add Sandwich",
+                    "Add Drink",
+                    "Add Chips",
+                    "Checkout",
+                    "Cancel Order"
+            };
+
+        }
+
+        int selected = showMenu(screen, options, "New Order");
+
+        switch (selected) {
+            case 0 -> showMessage(screen, "Add Sandwich selected!");
+
+            case 1 -> showMessage(screen, "Add Drink selected!");
+
+            case 2 -> showMessage(screen, "Add Chips selected!");
+
+            case 3 -> showMessage(screen, "Checkout selected!");
+
+            case 4, -1 -> ordering = false;
         }
     }
 
