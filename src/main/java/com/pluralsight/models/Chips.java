@@ -43,6 +43,6 @@ public class Chips extends OrderItem {
             case JALAPENO -> "Jalapeno";
         };
 
-        return chipName + "Chips";
+        return chipName + " Chips";
     }
 }

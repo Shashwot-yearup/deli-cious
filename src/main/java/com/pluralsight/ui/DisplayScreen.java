@@ -89,7 +89,7 @@ public class DisplayScreen {
 
                 case 1 -> addDrink(screen, order);
 
-                case 2 -> showMessage(screen, "Add Chips selected!");
+                case 2 -> addChips(screen, order);
 
                 case 3 -> {
                     if (order.isEmpty()) {
@@ -112,6 +112,7 @@ public class DisplayScreen {
                 }
 
                 case 4 -> showMessage(screen, "Checkout selected!");
+
                 case 5, -1 -> ordering = false;
             }
         }
@@ -562,6 +563,41 @@ public class DisplayScreen {
         //confirm message that the drink was added
         showMessage(screen, drink.getDescription()
                 + "\nPrice: $" + drink.getPrice().toPlainString()
+                + "\n\nDrink added to your order!");
+    }
+
+    //Method to add chips
+    private void addChips(Screen screen, Order order)throws IOException {
+        String[] chipsOptions = {
+                "Original",
+                "BBQ",
+                "Sour Cream and Onion",
+                "Salt and Vinegar",
+                "Jalapeno"
+        };
+
+        int selected = showMenu(screen, chipsOptions, "Choose chip flavor");
+
+        if(selected == -1) {
+            return;
+        }
+
+        ChipType type = switch (selected){
+            case 0 -> ChipType.ORIGINAL;
+            case 1 -> ChipType.BBQ;
+            case 2 -> ChipType.SOUR_CREAM_AND_ONION;
+            case 3 -> ChipType.SALT_AND_VINEGAR;
+            case 4 -> ChipType.JALAPENO;
+            default -> null;
+        };
+
+        //Create the drink and add it to the order
+        Chips chip = new Chips(type);
+        order.addItem(chip);
+
+        //confirm message that the drink was added
+        showMessage(screen, chip.getDescription()
+                + "\nPrice: $" + chip.getPrice().toPlainString()
                 + "\n\nDrink added to your order!");
     }
 }
