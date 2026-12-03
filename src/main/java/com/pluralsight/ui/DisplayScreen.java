@@ -291,4 +291,13 @@ public class DisplayScreen {
             case TWELVE_INCHES -> new BigDecimal("3.00");
         };
     }
+
+    //Method to get the Extra meat price based on sandwich size
+    private BigDecimal getExtraMeatPrice(SandwichSize size){
+        return switch (size){
+            case FOUR_INCHES ->  new BigDecimal("0.50");
+            case EIGHT_INCHES ->  new BigDecimal("1.00");
+            case TWELVE_INCHES -> new BigDecimal("1.50");
+        };
+    }
 }
