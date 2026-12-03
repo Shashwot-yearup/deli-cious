@@ -25,7 +25,7 @@ public class Sandwich extends OrderItem {
     public Sandwich(BreadType bread, SandwichSize size, boolean toasted) {
         super("sandwich");
 
-        if (bread == null || size == null || toasted) {
+        if (bread == null || size == null) {
             throw new IllegalArgumentException("bread and sandwich size cannot be null");
         }
 

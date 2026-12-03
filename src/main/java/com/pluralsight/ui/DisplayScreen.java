@@ -91,7 +91,25 @@ public class DisplayScreen {
 
                 case 2 -> showMessage(screen, "Add Chips selected!");
 
-                case 3 -> showMessage(screen, "View Order selected!" + order.getItemCount());
+                case 3 -> {
+                    if (order.isEmpty()) {
+                        showMessage(screen, "Order is empty!");
+                    } else {
+                        StringBuilder summary = new StringBuilder();
+
+                        //Add each item description and price to the order summary
+                        order.getSummaryLines().forEach(line -> {
+                            summary.append(line).append("\n");
+                        });
+
+                        //Display the order total
+                        summary.append("Total: $").
+                                append(order.getTotalPrice().toPlainString());
+
+                        showMessage(screen, summary.toString());
+                    }
+
+                }
 
                 case 4 -> showMessage(screen, "Checkout selected!");
                 case 5, -1 -> ordering = false;
@@ -165,11 +183,17 @@ public class DisplayScreen {
         textGraphics.setForegroundColor(TextColor.ANSI.RED);
         textGraphics.putString(5, 5, "Deli-cious");
 
-        textGraphics.setForegroundColor(TextColor.ANSI.RED);
-        textGraphics.putString(5, 8, message);
+        // Split the message at each newline and draw each line separately.
+        String[] lines = message.split("\n");
 
         textGraphics.setForegroundColor(TextColor.ANSI.RED);
-        textGraphics.putString(5, 12, "press ENTER to select");
+
+        for (int i = 0; i < lines.length; i++) {
+            textGraphics.putString(5, 8 + i, lines[i]);
+        }
+
+        textGraphics.setForegroundColor(TextColor.ANSI.RED);
+        textGraphics.putString(5, 20, "Press ENTER to continue");
 
         screen.refresh();
 
@@ -229,7 +253,7 @@ public class DisplayScreen {
                 "Yes",
                 "NO"
         };
-        int selectedToast = showMenu(screen, toastOptions, "Choose Toast Size");
+        int selectedToast = showMenu(screen, toastOptions, "Would you like your sandwich toasted?");
 
         //Return to the order menu if escape is pressed
         if (selectedToast == -1) {
@@ -242,7 +266,12 @@ public class DisplayScreen {
             default -> throw new IllegalStateException("Invalid toast type");
         };
 
-        return new Sandwich(bread, size, toasted);
+        Sandwich sandwich = new Sandwich(bread, size, toasted);
+
+        //customer choose meat
+        addMeat(screen, sandwich);
+
+        return sandwich;
     }
 
     //Method to let the customer choose meat for their sandwich
@@ -263,7 +292,7 @@ public class DisplayScreen {
         }
 
         //convert the selected option int into a meat name
-        String meat = switch (selectedMeat){
+        String meat = switch (selectedMeat) {
             case 0 -> "Steak";
             case 1 -> "Ham";
             case 2 -> "Salami";
@@ -275,7 +304,7 @@ public class DisplayScreen {
         };
 
         //if statement to add the selected meat to the sandwich
-        if(!meat.equals("NO Meat")){
+        if (!meat.equals("No Meat")) {
 
             Topping topping = new Topping(
                     meat,
@@ -292,19 +321,19 @@ public class DisplayScreen {
     }
 
     //Method to get the first meat price based on sandwich size
-    private BigDecimal getMeatPrice(SandwichSize size){
-        return switch (size){
-            case FOUR_INCHES ->  new BigDecimal("1.00");
-            case EIGHT_INCHES ->  new BigDecimal("2.00");
+    private BigDecimal getMeatPrice(SandwichSize size) {
+        return switch (size) {
+            case FOUR_INCHES -> new BigDecimal("1.00");
+            case EIGHT_INCHES -> new BigDecimal("2.00");
             case TWELVE_INCHES -> new BigDecimal("3.00");
         };
     }
 
     //Method to get the Extra meat price based on sandwich size
-    private BigDecimal getExtraMeatPrice(SandwichSize size){
-        return switch (size){
-            case FOUR_INCHES ->  new BigDecimal("0.50");
-            case EIGHT_INCHES ->  new BigDecimal("1.00");
+    private BigDecimal getExtraMeatPrice(SandwichSize size) {
+        return switch (size) {
+            case FOUR_INCHES -> new BigDecimal("0.50");
+            case EIGHT_INCHES -> new BigDecimal("1.00");
             case TWELVE_INCHES -> new BigDecimal("1.50");
         };
     }
