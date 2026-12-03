@@ -282,4 +282,13 @@ public class DisplayScreen {
             showMessage(screen, meat + "Selected!!!");
         }
     }
+
+    //Method to get the first meat price based on sandwich size
+    private BigDecimal getMeatPrice(SandwichSize size){
+        return switch (size){
+            case FOUR_INCHES ->  new BigDecimal("1.00");
+            case EIGHT_INCHES ->  new BigDecimal("2.00");
+            case TWELVE_INCHES -> new BigDecimal("3.00");
+        };
+    }
 }
