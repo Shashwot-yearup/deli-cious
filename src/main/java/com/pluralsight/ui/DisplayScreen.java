@@ -9,10 +9,13 @@ import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 
 import com.pluralsight.models.*;
+import com.pluralsight.util.ReceiptService;
+import com.pluralsight.util.ReceiptWriter;
 
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.nio.file.Path;
 
 public class DisplayScreen {
 
@@ -61,6 +64,9 @@ public class DisplayScreen {
 
         //Create a new order
         Order order = new Order();
+
+        //Create a new ReceiptService
+        ReceiptService receiptService = new ReceiptWriter();
 
         boolean ordering = true;
 
@@ -119,7 +125,22 @@ public class DisplayScreen {
                         showMessage(screen, "You order can't be checked out!\n" +
                                 "Add a sandwich or a drink or chips");
                     } else {
-                        showMessage(screen, "Order is ready for checkout!!!!!");
+                        try {
+                            Path receiptPath = receiptService.saveReceipt(order);
+
+                            showMessage(screen,
+                                    "Checkout sucessfull!!\n\n"
+                                            + "Your receipt has been saved successfully.\n"
+                                            + receiptPath.toString());
+
+                            //Ends the current ordering after checkout!
+                            ordering = false;
+
+                        } catch (IOException e) {
+                            showMessage(screen,
+                                    "Unable to save the receipt\n"
+                                            + "Please try again later.");
+                        }
                     }
                 }
 
