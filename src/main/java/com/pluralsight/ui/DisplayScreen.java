@@ -152,9 +152,9 @@ public class DisplayScreen {
 
             //Display the instructions
             textGraphics.setForegroundColor(TextColor.ANSI.RED);
-            textGraphics.putString(5, 16, "Use UP/DOWN arrows to navigate");
-            textGraphics.putString(5, 17, "Press ENTER to select");
-            textGraphics.putString(5, 18, "Press ESC to go back");
+            textGraphics.putString(5, 20, "Use UP/DOWN arrows to navigate");
+            textGraphics.putString(5, 21, "Press ENTER to select");
+            textGraphics.putString(5, 22, "Press ESC to go back");
 
             //Refresh the terminal to show the updated menu
             screen.refresh();
@@ -273,6 +273,9 @@ public class DisplayScreen {
 
         //customer choose cheese
         addCheese(screen, sandwich);
+
+        //customer choose regularTopping
+        addRegularToppings(screen, sandwich);
 
         return sandwich;
     }
@@ -423,17 +426,50 @@ public class DisplayScreen {
             int selectedTopping = showMenu(screen, Options, "Choose Regular Topping");
 
             switch (selectedTopping) {
-                case 0 -> addRegularTopping(sandwich, "Lettuce");
-                case 1 -> addRegularTopping(sandwich, "Tomatoes");
-                case 2 -> addRegularTopping(sandwich, "Onions");
-                case 3 -> addRegularTopping(sandwich, "Peppers");
-                case 4 -> addRegularTopping(sandwich, "Cucumbers");
-                case 5 -> addRegularTopping(sandwich, "Pickles");
-                case 6 -> addRegularTopping(sandwich, "Jalapenos");
-                case 7 -> addRegularTopping(sandwich, "Mayonnaise");
-                case 8 -> addRegularTopping(sandwich, "Mustard");
-                case 9 -> addRegularTopping(sandwich, "Ranch");
-                case 10 -> addRegularTopping(sandwich, "Oil and Vinegar");
+                case 0 -> {
+                    addRegularTopping(sandwich, "Lettuce");
+                    showMessage(screen, "Lettuce added!");
+                }
+                case 1 -> {
+                    addRegularTopping(sandwich, "Tomatoes");
+                    showMessage(screen, "Tomatoes added!");
+                }
+                case 2 -> {
+                    addRegularTopping(sandwich, "Onions");
+                    showMessage(screen, "Onions added!");
+                }
+                case 3 -> {
+                    addRegularTopping(sandwich, "Peppers");
+                    showMessage(screen, "Peppers added!");
+                }
+                case 4 -> {
+                    addRegularTopping(sandwich, "Cucumbers");
+                    showMessage(screen, "Cucumbers added!");
+                }
+                case 5 -> {
+                    addRegularTopping(sandwich, "Pickles");
+                    showMessage(screen, "Pickles added!");
+                }
+                case 6 -> {
+                    addRegularTopping(sandwich, "Jalapenos");
+                    showMessage(screen, "Jalapenos added!");
+                }
+                case 7 -> {
+                    addRegularTopping(sandwich, "Mayonnaise");
+                    showMessage(screen, "Mayonnaise added!");
+                }
+                case 8 -> {
+                    addRegularTopping(sandwich, "Mustard");
+                    showMessage(screen, "Mustard added!");
+                }
+                case 9 -> {
+                    addRegularTopping(sandwich, "Ranch");
+                    showMessage(screen, "Ranch added!");
+                }
+                case 10 -> {
+                    addRegularTopping(sandwich, "Oil and Vinegar");
+                    showMessage(screen, "Oil and Vinegar added!");
+                }
                 case 11, -1 -> addToppings = false;
 
             }
