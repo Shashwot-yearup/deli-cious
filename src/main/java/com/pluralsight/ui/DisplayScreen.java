@@ -271,6 +271,9 @@ public class DisplayScreen {
         //customer choose meat
         addMeat(screen, sandwich);
 
+        //customer choose cheese
+        addCheese(screen, sandwich);
+
         return sandwich;
     }
 
@@ -350,11 +353,11 @@ public class DisplayScreen {
         };
         int selectedCheese = showMenu(screen, Options, "Choose Cheese");
 
-        if (selectedCheese == -1|| selectedCheese == 5) {
+        if (selectedCheese == -1 || selectedCheese == 5) {
             return;
         }
 
-        String cheese = switch (selectedCheese){
+        String cheese = switch (selectedCheese) {
             case 0 -> "American";
             case 1 -> "Provolone";
             case 2 -> "Swiss";
@@ -364,10 +367,19 @@ public class DisplayScreen {
         };
 
         if (!cheese.equals("No Cheese")) {
-            return;
+            Topping topping = new Topping(
+                    cheese,
+                    ToppingCategory.PREMIUM,
+                    getCheesePrice(sandwich.getSize()),
+                    getExtraCheesePrice(sandwich.getSize()),
+                    1
+            );
+
+            sandwich.addTopping(topping);
+
+            showMessage(screen, cheese + "Added to your sandwich");
 
         }
-        showMessage(screen, cheese + "Added to your sandwich");
     }
 
     //Method to get the first cheese price based on sandwich size
@@ -386,5 +398,45 @@ public class DisplayScreen {
             case EIGHT_INCHES -> new BigDecimal("0.60");
             case TWELVE_INCHES -> new BigDecimal("0.90");
         };
+    }
+
+    //Method to add regulartopping
+    private void addRegularToppings(Screen screen, Sandwich sandwich) throws IOException {
+        String[] Options = {
+                "Lettuce",
+                "Tomatoes",
+                "Onions",
+                "Peppers",
+                "Cucumbers",
+                "Pickles",
+                "Jalapenos",
+                "Mayonnaise",
+                "Mustard",
+                "Ranch",
+                "Oil and Vinegar",
+                "Finish Adding Toppings"
+        };
+
+        boolean addToppings = true;
+
+        while (addToppings) {
+            int selectedTopping = showMenu(screen, Options, "Choose Regular Topping");
+            switch (selectedTopping) {
+
+            }
+        }
+
+    }
+
+    //Method to create topping with no price
+    private void addRegularToppings(Sandwich sandwich,String name) throws IOException {
+        Topping topping = new Topping(
+                name,
+                ToppingCategory.PREMIUM,
+                BigDecimal.ZERO,
+                BigDecimal.ZERO,
+                1
+        );
+        sandwich.addTopping(topping);
     }
 }
