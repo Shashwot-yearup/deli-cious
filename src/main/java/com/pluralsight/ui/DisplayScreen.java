@@ -400,7 +400,7 @@ public class DisplayScreen {
         };
     }
 
-    //Method to add regulartopping
+    //Method to add regular topping
     private void addRegularToppings(Screen screen, Sandwich sandwich) throws IOException {
         String[] Options = {
                 "Lettuce",
@@ -421,7 +421,20 @@ public class DisplayScreen {
 
         while (addToppings) {
             int selectedTopping = showMenu(screen, Options, "Choose Regular Topping");
+
             switch (selectedTopping) {
+                case 0 -> addRegularTopping(sandwich, "Lettuce");
+                case 1 -> addRegularTopping(sandwich, "Tomatoes");
+                case 2 -> addRegularTopping(sandwich, "Onions");
+                case 3 -> addRegularTopping(sandwich, "Peppers");
+                case 4 -> addRegularTopping(sandwich, "Cucumbers");
+                case 5 -> addRegularTopping(sandwich, "Pickles");
+                case 6 -> addRegularTopping(sandwich, "Jalapenos");
+                case 7 -> addRegularTopping(sandwich, "Mayonnaise");
+                case 8 -> addRegularTopping(sandwich, "Mustard");
+                case 9 -> addRegularTopping(sandwich, "Ranch");
+                case 10 -> addRegularTopping(sandwich, "Oil and Vinegar");
+                case 11, -1 -> addToppings = false;
 
             }
         }
@@ -429,7 +442,7 @@ public class DisplayScreen {
     }
 
     //Method to create topping with no price
-    private void addRegularToppings(Sandwich sandwich,String name) throws IOException {
+    private void addRegularTopping(Sandwich sandwich,String name) throws IOException {
         Topping topping = new Topping(
                 name,
                 ToppingCategory.PREMIUM,
