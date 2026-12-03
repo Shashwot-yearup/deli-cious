@@ -35,8 +35,8 @@ public class DisplayScreen {
 
                 int selected = showMenu(
                         screen,
-                        "DELI-cious",
-                        options
+                        options,
+                        "Main Menu"
                 );
 
                 switch (selected) {
@@ -66,25 +66,25 @@ public class DisplayScreen {
                     "Cancel Order"
             };
 
-        }
 
-        int selected = showMenu(screen, options, "New Order");
+            int selected = showMenu(screen, options, "New Order");
 
-        switch (selected) {
-            case 0 -> showMessage(screen, "Add Sandwich selected!");
+            switch (selected) {
+                case 0 -> showMessage(screen, "Add Sandwich selected!");
 
-            case 1 -> showMessage(screen, "Add Drink selected!");
+                case 1 -> showMessage(screen, "Add Drink selected!");
 
-            case 2 -> showMessage(screen, "Add Chips selected!");
+                case 2 -> showMessage(screen, "Add Chips selected!");
 
-            case 3 -> showMessage(screen, "Checkout selected!");
+                case 3 -> showMessage(screen, "Checkout selected!");
 
-            case 4, -1 -> ordering = false;
+                case 4, -1 -> ordering = false;
+            }
         }
     }
 
     //Method to draw the menu and return the option selected
-    private int showMessage(Screen screen, String[] options, String title) throws IOException {
+    private int showMenu(Screen screen, String[] options, String title) throws IOException {
         int selected = 0;
         while (true) {
 
@@ -138,5 +138,25 @@ public class DisplayScreen {
                 return -1;
             }
         }
+    }
+
+    //Method to display a message and wait for the user to continue.
+    private void showMessage(Screen screen, String message) throws IOException {
+        screen.clear();
+
+        TextGraphics textGraphics = screen.newTextGraphics();
+
+        textGraphics.setForegroundColor(TextColor.ANSI.YELLOW);
+        textGraphics.putString(5,5,"Deli-cious");
+
+        textGraphics.setForegroundColor(TextColor.ANSI.WHITE);
+        textGraphics.putString(5,8,message);
+
+        textGraphics.setBackgroundColor(TextColor.ANSI.CYAN);
+        textGraphics.putString(5,12, "press ENTER to select");
+
+        screen.refresh();
+
+        screen.readInput();
     }
 }
