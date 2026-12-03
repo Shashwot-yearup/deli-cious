@@ -379,4 +379,12 @@ public class DisplayScreen {
         };
     }
 
+    //Method to get the first cheese price based on sandwich size
+    private BigDecimal getExtraCheesePrice(SandwichSize size) {
+        return switch (size) {
+            case FOUR_INCHES -> new BigDecimal("0.30");
+            case EIGHT_INCHES -> new BigDecimal("0.60");
+            case TWELVE_INCHES -> new BigDecimal("0.90");
+        };
+    }
 }
