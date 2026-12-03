@@ -12,6 +12,7 @@ import com.pluralsight.models.*;
 
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 public class DisplayScreen {
 
@@ -103,15 +104,24 @@ public class DisplayScreen {
                         });
 
                         //Display the order total
-                        summary.append("Total: $").
-                                append(order.getTotalPrice().toPlainString());
+                        summary.append("Total: $")
+                                .append(order.getTotalPrice()
+                                        .setScale(2, RoundingMode.HALF_UP)
+                                        .toPlainString());
 
                         showMessage(screen, summary.toString());
                     }
 
                 }
 
-                case 4 -> showMessage(screen, "Checkout selected!");
+                case 4 -> {
+                    if (!order.isValidCheckout()) {
+                        showMessage(screen, "You order can't be checked out!\n" +
+                                "Add a sandwich or a drink or chips");
+                    } else {
+                        showMessage(screen, "Order is ready for checkout!!!!!");
+                    }
+                }
 
                 case 5, -1 -> ordering = false;
             }
@@ -324,7 +334,7 @@ public class DisplayScreen {
             sandwich.addTopping(topping);
 
             //Ask the customer if they want extra meat
-            String[] extraMeatOptions = {"NO","YES"};
+            String[] extraMeatOptions = {"NO", "YES"};
 
             int extraSelectedMeat = showMenu(screen,
                     extraMeatOptions,
@@ -392,9 +402,9 @@ public class DisplayScreen {
 
             sandwich.addTopping(topping);
             //Ask the customer if they want extra meat
-            String[] extraCheeseOptions = {"NO","YES"};
+            String[] extraCheeseOptions = {"NO", "YES"};
 
-            int extraSelectedCheese= showMenu(screen,
+            int extraSelectedCheese = showMenu(screen,
                     extraCheeseOptions,
                     "Would you like extra " + cheese + "?");
 
@@ -497,7 +507,7 @@ public class DisplayScreen {
     }
 
     //Method to create topping with no price
-    private void addRegularTopping(Sandwich sandwich,String name) throws IOException {
+    private void addRegularTopping(Sandwich sandwich, String name) throws IOException {
         Topping topping = new Topping(
                 name,
                 ToppingCategory.REGULAR,
@@ -509,7 +519,7 @@ public class DisplayScreen {
     }
 
     //Method to addDrink
-    private void addDrink(Screen screen, Order order)throws IOException {
+    private void addDrink(Screen screen, Order order) throws IOException {
         String[] sizeOptions = {
                 "Small - $2.00",
                 "Medium - $2.50",
@@ -518,11 +528,11 @@ public class DisplayScreen {
 
         int sizeSelected = showMenu(screen, sizeOptions, "Choose Drink Size");
 
-        if(sizeSelected == -1) {
+        if (sizeSelected == -1) {
             return;
         }
 
-        DrinkSize size = switch (sizeSelected){
+        DrinkSize size = switch (sizeSelected) {
             case 0 -> DrinkSize.SMALL;
             case 1 -> DrinkSize.MEDIUM;
             case 2 -> DrinkSize.LARGE;
@@ -541,12 +551,12 @@ public class DisplayScreen {
 
         int flavorSelected = showMenu(screen, flavorOptions, "Choose Drink Flavor");
 
-        if(flavorSelected == -1) {
+        if (flavorSelected == -1) {
             return;
         }
 
         //Convert the menu selection into DrinkFlavor enum
-        DrinkFlavor flavor = switch (flavorSelected){
+        DrinkFlavor flavor = switch (flavorSelected) {
             case 0 -> DrinkFlavor.COKE;
             case 1 -> DrinkFlavor.DR_PEPPER;
             case 2 -> DrinkFlavor.SPRITE;
@@ -557,7 +567,7 @@ public class DisplayScreen {
         };
 
         //Create the drink and add it to the order
-        Drink drink = new Drink(size,flavor);
+        Drink drink = new Drink(size, flavor);
         order.addItem(drink);
 
         //confirm message that the drink was added
@@ -567,7 +577,7 @@ public class DisplayScreen {
     }
 
     //Method to add chips
-    private void addChips(Screen screen, Order order)throws IOException {
+    private void addChips(Screen screen, Order order) throws IOException {
         String[] chipsOptions = {
                 "Original",
                 "BBQ",
@@ -578,11 +588,11 @@ public class DisplayScreen {
 
         int selected = showMenu(screen, chipsOptions, "Choose chip flavor");
 
-        if(selected == -1) {
+        if (selected == -1) {
             return;
         }
 
-        ChipType type = switch (selected){
+        ChipType type = switch (selected) {
             case 0 -> ChipType.ORIGINAL;
             case 1 -> ChipType.BBQ;
             case 2 -> ChipType.SOUR_CREAM_AND_ONION;
