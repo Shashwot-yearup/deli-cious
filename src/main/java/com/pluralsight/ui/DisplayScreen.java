@@ -8,10 +8,7 @@ import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 
-import com.pluralsight.models.BreadType;
-import com.pluralsight.models.Order;
-import com.pluralsight.models.Sandwich;
-import com.pluralsight.models.SandwichSize;
+import com.pluralsight.models.*;
 
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -279,7 +276,18 @@ public class DisplayScreen {
 
         //if statement to add the selected meat to the sandwich
         if(!meat.equals("NO Meat")){
-            showMessage(screen, meat + "Selected!!!");
+
+            Topping topping = new Topping(
+                    meat,
+                    ToppingCategory.PREMIUM,
+                    getMeatPrice(sandwich.getSize()),
+                    getExtraMeatPrice(sandwich.getSize()),
+                    1
+            );
+
+            sandwich.addTopping(topping);
+
+            showMessage(screen, meat + "Added to your sandwich");
         }
     }
 
