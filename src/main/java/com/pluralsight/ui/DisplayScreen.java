@@ -87,7 +87,7 @@ public class DisplayScreen {
                     }
                 }
 
-                case 1 -> showMessage(screen, "Add Drink selected!");
+                case 1 -> addDrink(screen, order);
 
                 case 2 -> showMessage(screen, "Add Chips selected!");
 
@@ -380,7 +380,7 @@ public class DisplayScreen {
             default -> null;
         };
 
-        if (!cheese.equals("No Cheese")) {
+        if (cheese != null) {
             Topping topping = new Topping(
                     cheese,
                     ToppingCategory.PREMIUM,
@@ -390,9 +390,18 @@ public class DisplayScreen {
             );
 
             sandwich.addTopping(topping);
+            //Ask the customer if they want extra meat
+            String[] extraCheeseOptions = {"NO","YES"};
+
+            int extraSelectedCheese= showMenu(screen,
+                    extraCheeseOptions,
+                    "Would you like extra " + cheese + "?");
+
+            if (extraSelectedCheese == 1) {
+                topping.addExtra();
+            }
 
             showMessage(screen, cheese + "Added to your sandwich");
-
         }
     }
 
@@ -490,11 +499,69 @@ public class DisplayScreen {
     private void addRegularTopping(Sandwich sandwich,String name) throws IOException {
         Topping topping = new Topping(
                 name,
-                ToppingCategory.PREMIUM,
+                ToppingCategory.REGULAR,
                 BigDecimal.ZERO,
                 BigDecimal.ZERO,
                 1
         );
         sandwich.addTopping(topping);
+    }
+
+    //Method to addDrink
+    private void addDrink(Screen screen, Order order)throws IOException {
+        String[] sizeOptions = {
+                "Small - $2.00",
+                "Medium - $2.50",
+                "Large - $3.00",
+        };
+
+        int sizeSelected = showMenu(screen, sizeOptions, "Choose Drink Size");
+
+        if(sizeSelected == -1) {
+            return;
+        }
+
+        DrinkSize size = switch (sizeSelected){
+            case 0 -> DrinkSize.SMALL;
+            case 1 -> DrinkSize.MEDIUM;
+            case 2 -> DrinkSize.LARGE;
+            default -> null;
+        };
+
+        //Ask the customer to choose a drink flavor
+        String[] flavorOptions = {
+                "Coke",
+                "Dr Pepper",
+                "Sprite",
+                "Fanta",
+                "Lemonade",
+                "Water"
+        };
+
+        int flavorSelected = showMenu(screen, flavorOptions, "Choose Drink Flavor");
+
+        if(flavorSelected == -1) {
+            return;
+        }
+
+        //Convert the menu selection into DrinkFlavor enum
+        DrinkFlavor flavor = switch (flavorSelected){
+            case 0 -> DrinkFlavor.COKE;
+            case 1 -> DrinkFlavor.DR_PEPPER;
+            case 2 -> DrinkFlavor.SPRITE;
+            case 3 -> DrinkFlavor.FANTA;
+            case 4 -> DrinkFlavor.LEMONADE;
+            case 5 -> DrinkFlavor.WATER;
+            default -> null;
+        };
+
+        //Create the drink and add it to the order
+        Drink drink = new Drink(size,flavor);
+        order.addItem(drink);
+
+        //confirm message that the drink was added
+        showMessage(screen, drink.getDescription()
+                + "\nPrice: $" + drink.getPrice().toPlainString()
+                + "\n\nDrink added to your order!");
     }
 }
