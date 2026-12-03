@@ -322,6 +322,17 @@ public class DisplayScreen {
 
             sandwich.addTopping(topping);
 
+            //Ask the customer if they want extra meat
+            String[] extraMeatOptions = {"NO","YES"};
+
+            int extraSelectedMeat = showMenu(screen,
+                    extraMeatOptions,
+                    "Would you like extra meat?" + meat + "?");
+
+            if (extraSelectedMeat == 1) {
+                topping.addExtra();
+            }
+
             showMessage(screen, meat + "Added to your sandwich");
         }
     }
@@ -471,10 +482,8 @@ public class DisplayScreen {
                     showMessage(screen, "Oil and Vinegar added!");
                 }
                 case 11, -1 -> addToppings = false;
-
             }
         }
-
     }
 
     //Method to create topping with no price
