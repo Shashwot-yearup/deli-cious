@@ -1,0 +1,33 @@
+****************************************************
+*                                                  *
+*                  DELI-cious                      *
+*             CUSTOM SANDWICH SHOP                 *
+*                                                  *
+*                 ORDER RECEIPT                   *
+*                                                  *
+****************************************************
+
+  RECEIPT INFORMATION
+  ----------------------------------------------
+ Date: 03/12/2026 10:45:51
+ Receipt:20261203-104551.txt
+
+  YOUR ORDER
+  ==============================================
+
+  EIGHT INCHES RYE Sandwich
+  Toppings: Roast Beef x 2, Pepper Jack x 2, Onions, Pickles, Mustard, Mayonnaise
+  Toasted: Yes
+  Price: $12.10
+  ..............................................
+
+*****************************************************
+                    ORDER TOTAL
+                   $12.10
+
+*                                                  *
+*       THANK YOU FOR CHOOSING DELI-cious!        *
+*                                                  *
+*            WE HOPE TO SEE YOU AGAIN!            *
+*                                                  *
+****************************************************

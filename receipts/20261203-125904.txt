@@ -1,0 +1,39 @@
+****************************************************
+*                                                  *
+*                  DELI-cious                      *
+*             CUSTOM SANDWICH SHOP                 *
+*                                                  *
+*                 ORDER RECEIPT                   *
+*                                                  *
+****************************************************
+
+  RECEIPT INFORMATION
+  ----------------------------------------------
+ Date: 03/12/2026 12:59:04
+ Receipt:20261203-125904.txt
+
+  YOUR ORDER
+  ==============================================
+
+  FOUR INCHES WHITE_BREAD Sandwich
+  Toppings: Ham x 2, Swiss x 2, Onions, Peppers, Cucumbers
+  Toasted: Yes
+  Price: $8.05
+  ..............................................
+
+  EIGHT INCHES WHITE_BREAD Sandwich
+  Toppings: Steak, Provolone, Lettuce, Tomatoes, Tomatoes
+  Toasted: Yes
+  Price: $10.50
+  ..............................................
+
+*****************************************************
+                    ORDER TOTAL
+                   $18.55
+
+*                                                  *
+*       THANK YOU FOR CHOOSING DELI-cious!        *
+*                                                  *
+*            WE HOPE TO SEE YOU AGAIN!            *
+*                                                  *
+****************************************************

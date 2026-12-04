@@ -7,11 +7,14 @@ import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
+import com.googlecode.lanterna.terminal.swing.SwingTerminalFontConfiguration;
 
+import com.googlecode.lanterna.terminal.Terminal;
 import com.pluralsight.models.*;
 import com.pluralsight.util.ReceiptService;
 import com.pluralsight.util.ReceiptWriter;
 
+import java.awt.*;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -22,10 +25,21 @@ public class DisplayScreen {
     //Method to start the terminal screen
     public void displayMenu() throws IOException {
 
-        //Creates the menu screen
-        Screen screen = new TerminalScreen(
-                new DefaultTerminalFactory().createTerminal()
-        );
+        DefaultTerminalFactory factory = new DefaultTerminalFactory();
+
+        factory.setTerminalEmulatorTitle("DELI-cious TUI");
+
+        // Set font, font size, and anti-aliasing
+        SwingTerminalFontConfiguration fontConfig =
+                SwingTerminalFontConfiguration.newInstance(
+                        new Font("Consolas", Font.PLAIN, 16)
+                );
+
+        factory.setTerminalEmulatorFontConfiguration(fontConfig);
+
+        Terminal terminal = factory.createTerminalEmulator();
+
+        Screen screen = new TerminalScreen(terminal);
 
         screen.startScreen();
 
@@ -161,17 +175,23 @@ public class DisplayScreen {
 
             //Draw the application heading
             textGraphics.setForegroundColor(TextColor.ANSI.BLUE);
-            textGraphics.putString(5, 2, "*****************");
-            textGraphics.putString(5, 3, "       DELI-cious");
-            textGraphics.putString(5, 4, "*****************");
+            textGraphics.putString(5, 6, "*****************");
+            textGraphics.putString(5, 7, "    Welcome to DELI-cious   ");
+            textGraphics.putString(5, 8, "*****************");
+
+            //Display the instructions
+            textGraphics.setForegroundColor(TextColor.ANSI.CYAN);
+            textGraphics.putString(5, 2, "Use UP/DOWN arrows to navigate");
+            textGraphics.putString(5, 3, "Press ENTER to select");
+            textGraphics.putString(5, 4, "Press ESC to go back");
 
             //Draw the menu title
-            textGraphics.setForegroundColor(TextColor.ANSI.WHITE);
-            textGraphics.putString(5, 6, title);
+            textGraphics.setForegroundColor(TextColor.ANSI.GREEN);
+            textGraphics.putString(5, 10, title);
 
             //Draw each menu options
             for (int i = 0; i < options.length; i++) {
-                int y = 8 + i;
+                int y = 12 + i;
 
                 if (i == selected) {
                     textGraphics.setForegroundColor(TextColor.ANSI.RED);
@@ -181,12 +201,6 @@ public class DisplayScreen {
                     textGraphics.putString(5, y, " " + options[i]);
                 }
             }
-
-            //Display the instructions
-            textGraphics.setForegroundColor(TextColor.ANSI.RED);
-            textGraphics.putString(5, 20, "Use UP/DOWN arrows to navigate");
-            textGraphics.putString(5, 21, "Press ENTER to select");
-            textGraphics.putString(5, 22, "Press ESC to go back");
 
             //Refresh the terminal to show the updated menu
             screen.refresh();
@@ -212,7 +226,7 @@ public class DisplayScreen {
 
         TextGraphics textGraphics = screen.newTextGraphics();
 
-        textGraphics.setForegroundColor(TextColor.ANSI.RED);
+        textGraphics.setForegroundColor(TextColor.ANSI.YELLOW);
         textGraphics.putString(5, 5, "Deli-cious");
 
         // Split the message at each newline and draw each line separately.
@@ -224,8 +238,8 @@ public class DisplayScreen {
             textGraphics.putString(5, 8 + i, lines[i]);
         }
 
-        textGraphics.setForegroundColor(TextColor.ANSI.RED);
-        textGraphics.putString(5, 20, "Press ENTER to continue");
+        textGraphics.setForegroundColor(TextColor.ANSI.MAGENTA);
+        textGraphics.putString(5, 20, "Press Any Key to Continue");
 
         screen.refresh();
 

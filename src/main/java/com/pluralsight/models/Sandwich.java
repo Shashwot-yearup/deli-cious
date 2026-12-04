@@ -16,9 +16,7 @@ public class Sandwich extends OrderItem {
 
     //Constructor
     public Sandwich(BreadType bread, SandwichSize size) {
-        this(bread,
-                size,
-                false);
+        this(bread, size, false);
     }
 
     //Overload constructor
@@ -81,8 +79,7 @@ public class Sandwich extends OrderItem {
     //Override method to calculate price
     @Override
     public BigDecimal getPrice() {
-        return toppings.stream()
-                .map(Topping::getPrice) //Gets the price of each topping
+        return toppings.stream().map(Topping::getPrice) //Gets the price of each topping
                 .reduce(getBasePrice(), //.reduce() combines all the prices into one BigDecimal
                         (total, toppingsPrice) -> total.add(toppingsPrice)); //adds the topping price to the total price.
     }
@@ -91,17 +88,15 @@ public class Sandwich extends OrderItem {
     @Override
     public String getDescription() {
 
-        String toppingDescription = toppings.stream()
-                .map(topping -> {
-                    String name = topping.getName();
+        String toppingDescription = toppings.stream().map(topping -> {
+            String name = topping.getName();
 
-                    //Displays the quantity if its > 1
-                    if (topping.getQuantity() > 1) {
-                        name += " x " + topping.getQuantity();
-                    }
-                    return name;
-                })
-                .collect(Collectors.joining(", ")); //combines all the topping and separate by comma
+            //Displays the quantity if its > 1
+            if (topping.getQuantity() > 1) {
+                name += " x " + topping.getQuantity();
+            }
+            return name;
+        }).collect(Collectors.joining(", ")); //combines all the topping and separate by comma
 
         //Displays none if the user does not select anything
         if (toppingDescription.isEmpty()) {
@@ -109,11 +104,6 @@ public class Sandwich extends OrderItem {
         }
 
         //return sandwich information as a formatted string.
-        return size.name().replace("_", " ")
-                + " "
-                + bread.name()
-                + " Sandwich"
-                + "\nToppings: " + toppingDescription
-                + "\nToasted: " + (toasted ? "Yes" : "No");
+        return size.name().replace("_", " ") + " " + bread.name() + " Sandwich" + "\nToppings: " + toppingDescription + "\nToasted: " + (toasted ? "Yes" : "No");
     }
 }

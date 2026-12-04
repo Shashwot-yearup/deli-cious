@@ -49,7 +49,7 @@ public class ReceiptWriter implements ReceiptService {
 
         }
 
-        //Stringbuilder to build the reciept ui
+        //StringBuilder to build the receipt ui
         StringBuilder receiptContent = new StringBuilder();
 
         //Header for the receipt
@@ -58,7 +58,7 @@ public class ReceiptWriter implements ReceiptService {
         receiptContent.append("*                  DELI-cious                      *\n");
         receiptContent.append("*             CUSTOM SANDWICH SHOP                 *\n");
         receiptContent.append("*                                                  *\n");
-        receiptContent.append("*                 ORDER RECEIPT                   *\n");
+        receiptContent.append("*                 ORDER RECEIPT                    *\n");
         receiptContent.append("*                                                  *\n");
         receiptContent.append("****************************************************\n");
 
@@ -92,7 +92,7 @@ public class ReceiptWriter implements ReceiptService {
 
         //Display the total price
         receiptContent.append("\n");
-        receiptContent.append("*****************************************************\n");
+        receiptContent.append("****************************************************\n");
         receiptContent.append("                    ORDER TOTAL\n");
         receiptContent.append("                   $")
                 .append(order.getTotalPrice().toPlainString())
@@ -101,9 +101,9 @@ public class ReceiptWriter implements ReceiptService {
         //Ending message
         receiptContent.append("\n");
         receiptContent.append("*                                                  *\n");
-        receiptContent.append("*       THANK YOU FOR CHOOSING DELI-cious!        *\n");
+        receiptContent.append("*       THANK YOU FOR CHOOSING DELI-cious!         *\n");
         receiptContent.append("*                                                  *\n");
-        receiptContent.append("*            WE HOPE TO SEE YOU AGAIN!            *\n");
+        receiptContent.append("*            WE HOPE TO SEE YOU AGAIN!             *\n");
         receiptContent.append("*                                                  *\n");
         receiptContent.append("****************************************************\n");
 

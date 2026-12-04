@@ -1,0 +1,41 @@
+****************************************************
+*                                                  *
+*                  DELI-cious                      *
+*             CUSTOM SANDWICH SHOP                 *
+*                                                  *
+*                 ORDER RECEIPT                    *
+*                                                  *
+****************************************************
+
+  RECEIPT INFORMATION
+  ----------------------------------------------
+ Date: 04/12/2026 07:47:53
+ Receipt:20261204-074753.txt
+
+  YOUR ORDER
+  ==============================================
+
+  FOUR INCHES WHITE Sandwich
+  Toppings: Steak, Swiss x 2, Tomatoes, Tomatoes, Onions, Peppers, Cucumbers, Jalapenos
+  Toasted: Yes
+  Price: $7.55
+  ..............................................
+
+  SMALL COKE Drink
+  Price: $2.00
+  ..............................................
+
+  Original Chips
+  Price: $1.50
+  ..............................................
+
+****************************************************
+                    ORDER TOTAL
+                   $11.05
+
+*                                                  *
+*       THANK YOU FOR CHOOSING DELI-cious!         *
+*                                                  *
+*            WE HOPE TO SEE YOU AGAIN!             *
+*                                                  *
+****************************************************

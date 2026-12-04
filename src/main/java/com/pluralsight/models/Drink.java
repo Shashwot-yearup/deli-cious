@@ -2,7 +2,7 @@ package com.pluralsight.models;
 
 import java.math.BigDecimal;
 
-public class Drink extends OrderItem{
+public class Drink extends OrderItem {
 
     //Attributes
     private DrinkSize size;
@@ -12,7 +12,7 @@ public class Drink extends OrderItem{
     public Drink(DrinkSize size, DrinkFlavor flavor) {
         super("Drink");
 
-        if(size == null || flavor == null){
+        if (size == null || flavor == null) {
             throw new IllegalArgumentException("Drink size and flavor cannot be null");
         }
         this.size = size;
@@ -31,7 +31,7 @@ public class Drink extends OrderItem{
     //Override method to calculate drink price
     @Override
     public BigDecimal getPrice() {
-        return switch (size){
+        return switch (size) {
             case SMALL -> new BigDecimal("2.00");
 
             case MEDIUM -> new BigDecimal("2.50");
@@ -42,7 +42,7 @@ public class Drink extends OrderItem{
 
     //Override method to return the drink description
     @Override
-    public String getDescription(){
+    public String getDescription() {
         return size.name().replace("_", " ")
                 + " "
                 + flavor.name().replace("_", " ")

@@ -1,0 +1,41 @@
+****************************************************
+*                                                  *
+*                  DELI-cious                      *
+*             CUSTOM SANDWICH SHOP                 *
+*                                                  *
+*                 ORDER RECEIPT                   *
+*                                                  *
+****************************************************
+
+  RECEIPT INFORMATION
+  ----------------------------------------------
+ Date: 03/12/2026 12:45:39
+ Receipt:20261203-124539.txt
+
+  YOUR ORDER
+  ==============================================
+
+  TWELVE INCHES WHITE Sandwich
+  Toppings: Steak, Pepper Jack x 2, Lettuce, Tomatoes
+  Toasted: No
+  Price: $14.65
+  ..............................................
+
+  MEDIUM DR PEPPER Drink
+  Price: $2.50
+  ..............................................
+
+  Jalapeno Chips
+  Price: $1.50
+  ..............................................
+
+*****************************************************
+                    ORDER TOTAL
+                   $18.65
+
+*                                                  *
+*       THANK YOU FOR CHOOSING DELI-cious!        *
+*                                                  *
+*            WE HOPE TO SEE YOU AGAIN!            *
+*                                                  *
+****************************************************
