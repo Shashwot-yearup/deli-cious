@@ -1,42 +1,53 @@
-# 🥪 Deli-Cious
+# 🥪 DELI-cious – Deli Ordering System
 
-### A Java-Based Deli Ordering Application
+## 📌 Project Overview
 
-Deli-Cious is a capstone project built using Java. The project focuses on creating a deli ordering application with a terminal-based user interface.
+DELI-cious is a Java-based deli ordering application designed to simulate the ordering experience at a sandwich shop. The project focuses on creating an organized and user-friendly ordering system while demonstrating Object-Oriented Programming (OOP) principles.
 
-The application is developed using Java 17, Maven, and the Lanterna library.
+The application is built using Java and Maven, with Lanterna providing terminal-based user interface capabilities.
 
-## 🚀 Technologies Used
+## ✨ Features
 
-- **Java 17** – Core programming language
-- **Maven** – Project and dependency management
-- **Lanterna 3.1.2** – Terminal-based user interface
-- **IntelliJ IDEA** – Development environment
+- **Deli Ordering System:** Simulates a sandwich shop ordering experience.
+- **Interactive Terminal Interface:** Uses Lanterna to support terminal-based interaction.
+- **Java OOP:** Uses object-oriented programming concepts to organize application functionality.
+- **Order Management:** Organizes the application's ordering functionality.
+- **Receipt Storage:** Includes a receipts directory for storing receipt files.
 
-## 📁 Project Structure
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Java 17 | Main programming language |
+| Maven | Project and dependency management |
+| Lanterna 3.1.2 | Terminal-based user interface |
+| IntelliJ IDEA | Development environment |
+| Git & GitHub | Version control |
+
+## 📂 Project Structure
 
 ```text
 deli-cious/
 │
 ├── receipts/ 
-│   └── Order receipt files
 │
 ├── src/
 │   └── main/
 │       └── java/
 │           └── com/
 │               └── pluralsight/
-│                   └── Java source files
+│                   └── [Java source files]
 │
 ├── .gitignore
-└── pom.xml
+├── pom.xml
+└── README.md
 ```
 
-## ⚙️ Getting Started
+## 🚀 Getting Started
 
 ### Prerequisites
 
-Make sure you have the following installed:
+Before running the application, make sure you have:
 
 - Java JDK 17 or later
 - Apache Maven
@@ -45,56 +56,65 @@ Make sure you have the following installed:
 
 ### Installation
 
-1. Clone the repository:
+**1. Clone the repository**
 
 ```bash
 git clone https://github.com/Shashwot-yearup/deli-cious.git
 ```
 
-2. Navigate to the project directory:
+**2. Navigate to the project directory**
 
 ```bash
 cd deli-cious
 ```
 
-3. Build the project using Maven:
+**3. Build the project**
 
 ```bash
-mvn clean package
+mvn clean install
 ```
 
-4. Open the project in IntelliJ IDEA.
+**4. Open the project**
 
-5. Locate the main Java class and run the application.
+Open the project in IntelliJ IDEA and allow Maven to load the dependencies.
 
-## 📚 Dependencies
+**5. Run the application**
 
-This project uses the following Maven dependency:
+Locate the main Java class containing the `main()` method and run it from your IDE.
 
-| Dependency | Version |
-|---|---|
-| Java | 17 |
-| Lanterna | 3.1.2 |
-| Maven | Project management |
+## 📚 Learning Objectives
 
-## 🎯 Project Purpose
+This project demonstrates practical Java development skills, including:
 
-Deli-Cious was developed as a capstone project to demonstrate practical Java programming skills, application development, and working with external libraries.
+- Object-Oriented Programming
+- Java application development
+- Maven dependency management
+- Working with external libraries
+- Terminal-based user interfaces
+- Organizing Java packages and project structure
+- Using Git and GitHub for version control
 
 ## 🔮 Future Improvements
 
-- Improve the user interface and overall user experience.
-- Add additional ordering functionality.
-- Improve order and receipt management.
-- Add input validation and error handling.
-- Expand application functionality.
+Potential enhancements include:
+
+- Additional ordering functionality
+- Improved user interface and navigation
+- Enhanced receipt generation
+- More menu customization options
+- Improved input validation
+- Additional automated tests
 
 ## 👨‍💻 Author
 
 **Shashwot**
 
-GitHub: [@Shashwot-yearup](https://github.com/Shashwot-yearup)
+Year Up United – Java Development Program
 
 ## 📄 License
 
-This project was created for educational and capstone purposes.
+This project was developed as an educational project to demonstrate Java programming and software development skills.
+
+---
+
+⭐ Thank you for checking out DELI-cious!
